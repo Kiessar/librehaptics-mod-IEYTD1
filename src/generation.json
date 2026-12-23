@@ -1,0 +1,83 @@
+{
+ "out_dir": ".",
+ "name": "IEYTD1EventTap",
+ "guid": "dev.chris.eventforge.ieytd1",
+ "variant": "LhNative",
+ "game": "ieytd1",
+ "unity": "il2cpp",
+ "active_game": "pc-IEYTD1",
+ "managed_dir": "",
+ "events": [
+  {
+   "index": 0,
+   "id": "SchellGames.Spectre.Assets.Scripts.Interactables.Player.PlayerEntity.Damage",
+   "category": "damage",
+   "score": 0.87,
+   "tier": ""
+  },
+  {
+   "index": 1,
+   "id": "SchellGames.Spectre.Assets.Scripts.Interactables.Player.PlayerEntity.Heal",
+   "category": "item",
+   "score": 0.82,
+   "tier": ""
+  },
+  {
+   "index": 2,
+   "id": "SchellGames.Spectre.Assets.Scripts.Interactables.Player.PlayerEntity.Kill",
+   "category": "death",
+   "score": 0.7,
+   "tier": ""
+  },
+  {
+   "index": 3,
+   "id": "SchellGames.Spectre.Assets.Scripts.Interactables.Player.States.PlayerAliveState.StunByExplosion",
+   "category": "impact",
+   "score": 0.69,
+   "tier": ""
+  },
+  {
+   "index": 4,
+   "id": "SchellGames.Spectre.Assets.Scripts.Interactables.SharedStates.PickUpState.RequestFreezeState",
+   "category": "status",
+   "score": 0.65,
+   "tier": ""
+  },
+  {
+   "index": 5,
+   "id": "Valve.VR.InteractionSystem.ArrowHand.FireArrow",
+   "category": "combat",
+   "score": 0.56,
+   "tier": ""
+  }
+ ],
+ "player": {
+  "type": "PlayerEntity",
+  "namespace": "SchellGames.Spectre.Assets.Scripts.Interactables.Player",
+  "full_name": "SchellGames.Spectre.Assets.Scripts.Interactables.Player.PlayerEntity",
+  "assembly": "Assembly-CSharp.dll",
+  "score": 0.72,
+  "hp_fields": [
+   "_health"
+  ],
+  "damage_methods": [
+   "Damage",
+   "ApplyDamageEffect",
+   "RemoveDamageEffect"
+  ]
+ },
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
+  "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build IEYTD1EventTap.csproj -c Release -p:Variant=LhNative",
+ "dll": "dist/LhNative/IEYTD1EventTap.dll"
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-IEYTD1",
+  "name": "I Expect You To Die",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics haptics for I Expect You To Die (Steam appid 587430, Unity IL2CPP). EventForge-generated BepInEx plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + SHM). 6 hooks, 6 LHFX rules, 6 effect tags: Projectile / arrow fire, Item grab / freeze, Player damage, Stunned by explosion, Heal, Player death",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 587430,
+      "steamFolderName": "I Expect You To Die",
+      "executableNames": [
+        "IEYTD.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/I Expect You To Die"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-IEYTD1/releases",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 6 (IL2CPP) plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides work). 6 hooks, 6 LHFX rules. Requires BepInEx 6.0.0-be.788 in the game folder with BepInEx/interop generated (offline interop build); the zip carries only IEYTD1EventTap.dll, dropped into BepInEx/plugins. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.ieytd1.cfg.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "IEYTD1EventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "IEYTD1EventTap-0.1.0-beta.zip",
+            "assetPattern": "IEYTD1EventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-IEYTD1/releases/download/v0.1.0-beta/IEYTD1EventTap-0.1.0-beta.zip",
+            "sha256": "7c3886cceecf2b28d1c355707614f37c451ff10eead686cd36b146f7a9df8557",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "IEYTD1EventTap.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/IEYTD1EventTap"
+        ]
+      }
+    }
+  }
+}
